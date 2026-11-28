@@ -1,3 +1,5 @@
+> **From [3DHeat-Ext-R6](https://github.com/Holdi601/3DHeat-Ext-R6) 0.8.0 on, its program `heat3d-r6` extracts the maps too; install that one. This repository stays for older installs.**
+
 # heat3d-r6-maps
 
 Reads **your own installation** of Rainbow Six Siege, for interoperability and
