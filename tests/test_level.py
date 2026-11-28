@@ -171,7 +171,8 @@ def test_game_folder_is_the_one_given(tmp_path, monkeypatch):
     assert install.game_folder(game) is None  # no archives in it
     (game / "datapc64.forge").write_bytes(b"scimitar\x00")
     assert install.game_folder(game) == game
-    assert install.game_folder() is None  # nothing given, nothing searched
+    monkeypatch.setattr(install, "candidates", lambda: [])
+    assert install.game_folder() is None  # nothing given, nothing found
     monkeypatch.setenv("HEAT3D_R6_GAME", str(game))
     assert install.game_folder() == game
 

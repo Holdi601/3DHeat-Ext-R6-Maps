@@ -20,6 +20,9 @@ def _isolated(tmp_path, monkeypatch):
     monkeypatch.setenv("HEAT3D_NO_UPDATE", "1")
     monkeypatch.delenv("HEAT3D_OODLE", raising=False)
     monkeypatch.delenv("HEAT3D_R6_GAME", raising=False)
+    from heat3d_ext_r6maps import install as _install
+
+    monkeypatch.setattr(_install, "candidates", lambda: [])  # never this machine's real game
     update.AUTO_THIS_RUN = False
 
 
@@ -41,7 +44,7 @@ def run(*argv, capsys):
 def test_find_and_maps(tmp_path):
     game = install(tmp_path)
     g = standalone_spec.SPEC.games[0]
-    assert g.find(None) is None  # nothing is searched for
+    assert g.find(None) is None  # nothing found (candidates patched to an empty machine)
     assert g.find(str(tmp_path / "empty")) is None
     assert g.find(str(game)) == game
     maps = g.maps(game)
@@ -78,8 +81,8 @@ def test_install_that_gains_a_map(tmp_path, monkeypatch, capsys):
     _, out = run("status", "--json", capsys=capsys)
     states = {m["id"]: m["state"] for m in json.loads(out)["games"][0]["maps"]}
     assert states == {"r6_Bank": "current", "r6_Clubhouse": "current", "r6_Chalet": "new"}
-    man = json.loads((tmp_path / "levels" / "r6siege" / ".heat3d-extract.json").read_text())
-    assert man["entries"]["r6_Bank"]["outputs"] == ["r6siege/r6_Bank.glb", "r6siege/r6_Bank.json"]
+    man = json.loads((tmp_path / "levels" / "r6" / ".heat3d-extract.json").read_text())
+    assert man["entries"]["r6_Bank"]["outputs"] == ["r6/r6_Bank.glb", "r6/r6_Bank.json"]
 
 
 def test_no_oodle_is_a_failed_check(tmp_path, capsys):

@@ -29,7 +29,7 @@ def run(args):
     return (r.stdout or r.stderr).rstrip()
 
 
-VERBS_HELP = {"map": ["map", "--help"], "unpack": ["unpack", "--help"], "probe": ["probe"]}
+VERBS_HELP = {"map": ["map", "--help"], "catalog": ["catalog", "--help"], "unpack": ["unpack", "--help"], "probe": ["probe"]}
 
 
 def outputs():

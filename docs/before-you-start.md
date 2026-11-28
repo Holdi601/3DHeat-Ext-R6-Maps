@@ -14,21 +14,25 @@ with a `SHA256SUMS` file to check the download. Unpack it anywhere and start
 
 Started without arguments it opens a window that:
 
-- asks for your installation's folder (*Choose folder...*, the one holding the
-  game's `.forge` files); nothing is searched for;
+- finds your installation (the Ubisoft launcher's install record, the Steam
+  libraries, the usual `Games` and `Ubisoft` folders), or takes the folder you
+  choose (*Choose folder...*, the one holding the game's `.forge` files);
 - says what is missing: the game folder, the Oodle library (it is taken from
   the folder you chose when it is there, or from `HEAT3D_OODLE`; it is used
   where it is and never copied), free disk space;
 - lists the installation's maps as new, changed by a game update, built by an
   older version, or up to date, and builds the ones you pick, one at a time,
   into the 3DHeat levels folder (`HEAT3D_LEVELS`, by default
-  `%LOCALAPPDATA%\3DHeat\levels`; the maps go to its `r6siege` folder), where
-  the viewer finds them;
+  `%LOCALAPPDATA%\3DHeat\levels`; the maps go to its `r6` folder), where
+  the viewer finds them, and beside them the catalogue of operators, weapons
+  and gadgets (`r6/catalog.json`);
 - checks for updates and asks before installing one, unless you tick
   *Update automatically*.
 
-Each built map is recorded in `<levels>/r6siege/.heat3d-extract.json`, so after
-a game update only the new and changed maps need building. The same program
+Each built map is recorded in `<levels>/r6/.heat3d-extract.json`, so after
+a game update only the new and changed maps need building. (0.2.0 and 0.3.0
+used `<levels>/r6siege`; maps found there are listed as built by an older
+version.) The same program
 runs every command below: `heat3d-r6-maps map --list --game "<your game folder>"`.
 For scripts: `heat3d-r6-maps status --json` reports the maps' state,
 `heat3d-r6-maps extract --new` builds only the new ones and
@@ -53,8 +57,10 @@ That installs the `heat3d-r6-maps` command. Check it with
 
 The levels are built from **your own installation** of the game. Name its
 folder with `--game "<your game folder>"` (the folder that holds the game's
-`.forge` files), or set `HEAT3D_R6_GAME` to it once. The tool does not search
-for it; it only checks that the folder holds `.forge` files.
+`.forge` files), or set `HEAT3D_R6_GAME` to it once. Without either, the tool
+looks where the Ubisoft launcher recorded the game (the registry, read only),
+in the Steam libraries and in the usual `Games` / `Ubisoft` folders, and takes
+the first folder that holds the game's map archives.
 
 The game does not have to run, and should not: the tool only reads its files.
 

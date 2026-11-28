@@ -16,9 +16,10 @@ heat3d-r6-maps: reads your own Rainbow Six Siege installation, for
 interoperability and personal analysis, and builds its maps as 3D levels for
 the 3DHeat viewer.
 
-    heat3d-r6-maps map --all --game <your game folder> --out <folder> --oodle <path to oo2core_9_win64.dll>
+    heat3d-r6-maps map --all [--game <your game folder>] --out <folder> --oodle <path to oo2core_9_win64.dll>
     heat3d-r6-maps map Clubhouse Bank --game <folder> --out <folder> --oodle <dll>
     heat3d-r6-maps map --list --game <folder>
+    heat3d-r6-maps catalog --out <levels>/r6/catalog.json --oodle <dll>   operators, weapons, gadgets
     heat3d-r6-maps check <level.glb> <match.3dheat>...      tracks against a level
     heat3d-r6-maps unpack --game <folder> --out <folder>    the archives as plain files (development)
     heat3d-r6-maps probe walk|entry|types|index|refs ...    looking inside the archives (development)
@@ -90,6 +91,50 @@ options:
   --force              rebuild levels that exist already
   --list               list the maps found and stop
   --full               keep detailed props exact too (heavier to draw)
+```
+
+## `catalog`
+
+```text
+usage: heat3d-r6-maps catalog [-h] [--game GAME] --out OUT [--oodle OODLE]
+
+heat3d-r6-maps catalog: the operators, their weapons and gadgets, from your own
+installation's game data (`datapc64.forge`), as the viewer's catalogue
+(`3dheat-catalog`, version 1).
+
+    heat3d-r6-maps catalog --game <your game folder> --out <levels>/r6/catalog.json --oodle <dll>
+
+What the archive holds, worked out here from the installed game's files (no
+other reader used or copied): the game data is a graph of typed records, each
+a resource whose payload starts `kind:u32, id:u64` (forge.head). Records point
+at each other by their 64-bit resource ids. Names are strings stored as
+`4d ce c9 5f, length:u32, bytes` (the game's own working names: "!!ASH",
+"G36C", "BARBED WIRE DESC" ...; the shipped display texts are elsewhere).
+
+    operator      kind 11a20649: points at its ability record (named after the
+                  operator), its weapon slots and its gadget slots
+    ability       kind d0ec9ccc: the operator's name and the unique gadget's
+    weapon slot   kind 1c5c0e2d -> weapon  (kind 7642a4e9: name, description)
+    gadget slot   kind 963a496d -> gadget  (kind 39fa6e4a: name, description)
+    roster        kind 2ab3ef6b: a playlist's operator records; the standard
+                  ones name nearly every operator, arcade and event ones a few
+                  (with their own loadouts and pretend classes): only the
+                  standard rosters are read
+
+A defender's gadget slots include "REINFORCE WALL"; an operator without it is
+an attacker. A few newer operators are still called by a working name in the
+data (PUBLIC_NAMES gives their public one, matched by loadout). Only weapons and gadgets some operator carries are listed (the
+rest are templates and test records). An operator record whose name is still
+empty is listed as unnamed with its resource id, so a new operator shows up
+before the game names it. The kinds are the game's own type ids; when an
+update renames them the catalogue comes out empty and says so.
+
+options:
+  -h, --help     show this help message and exit
+  --game GAME    your Rainbow Six Siege installation's folder (or set HEAT3D_R6_GAME)
+  --out OUT      the catalogue file to write (<levels>/r6/catalog.json)
+  --oodle OODLE  path of an oo2core_9_win64.dll from software you have installed (or
+                 set HEAT3D_OODLE)
 ```
 
 ## `unpack`

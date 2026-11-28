@@ -36,10 +36,11 @@ maps, terms, command reference.
 
 No Python needed: download `heat3d-r6-maps-<version>-windows-x64.zip` from the
 [latest release](https://github.com/Holdi601/3DHeat-Ext-R6-Maps/releases/latest), check it against
-`SHA256SUMS`, unpack it and start `heat3d-r6-maps.exe`. Its window asks for your installation's folder
-(*Choose folder...*; nothing is searched for), says what is missing (the game folder, the Oodle library
-from that installation, disk space), lists the maps as new, changed by a game update, built by an older
-version or up to date, and builds the ones you pick into the 3DHeat levels folder. It asks before it
+`SHA256SUMS`, unpack it and start `heat3d-r6-maps.exe`. Its window finds your installation (the
+Ubisoft launcher's record, Steam, the usual folders; *Choose folder...* for another one), says what is
+missing (the game folder, the Oodle library, disk space), lists the maps as new, changed by a game
+update, built by an older version or up to date, and builds the ones you pick into the 3DHeat levels
+folder (its `r6` folder), with the catalogue of operators, weapons and gadgets beside them. It asks before it
 updates itself. `heat3d-r6-maps --help` lists its commands (every command below runs through it too).
 The 3DHeat app's Extractors panel can install and update it for you. See
 [Before you start](https://holdi601.github.io/3DHeat-Ext-R6-Maps/before-you-start.html).
@@ -98,7 +99,11 @@ heat3d-r6-maps check levels/r6_Clubhouse.glb matches/r6_Clubhouse_*.3dheat     #
 ```
 
 `--game` is your installation's folder (the one holding the game's `.forge`
-files); `HEAT3D_R6_GAME` can hold it instead. Nothing is searched for.
+files); `HEAT3D_R6_GAME` can hold it instead. Without either, the Ubisoft launcher's install record
+(the registry, read only), the Steam libraries and the usual `Games` / `Ubisoft` folders are looked at.
+`catalog --out <levels>/r6/catalog.json` writes the operators (side, weapons, gadgets), their weapons
+and their gadgets as the game data names them (working names such as `AA12` or `Barbed Wire`; an
+operator or item the game has not named yet is listed as `unnamed-<id>`).
 `map` unpacks the map archives (all of them, as maps share models), the mesh
 banks and the shared archives into a cache on your machine
 (`<out>/.unpacked`, about 10 GB, resumable) and writes per map

@@ -3,9 +3,10 @@ heat3d-r6-maps: reads your own Rainbow Six Siege installation, for
 interoperability and personal analysis, and builds its maps as 3D levels for
 the 3DHeat viewer.
 
-    heat3d-r6-maps map --all --game <your game folder> --out <folder> --oodle <path to oo2core_9_win64.dll>
+    heat3d-r6-maps map --all [--game <your game folder>] --out <folder> --oodle <path to oo2core_9_win64.dll>
     heat3d-r6-maps map Clubhouse Bank --game <folder> --out <folder> --oodle <dll>
     heat3d-r6-maps map --list --game <folder>
+    heat3d-r6-maps catalog --out <levels>/r6/catalog.json --oodle <dll>   operators, weapons, gadgets
     heat3d-r6-maps check <level.glb> <match.3dheat>...      tracks against a level
     heat3d-r6-maps unpack --game <folder> --out <folder>    the archives as plain files (development)
     heat3d-r6-maps probe walk|entry|types|index|refs ...    looking inside the archives (development)
@@ -23,7 +24,7 @@ import sys
 
 from . import __version__
 
-VERBS = ("map", "check", "unpack", "probe")
+VERBS = ("map", "catalog", "check", "unpack", "probe")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -45,6 +46,10 @@ def main(argv: list[str] | None = None) -> int:
         from . import mapexport
 
         return mapexport.main(rest)
+    if verb == "catalog":
+        from . import catalog
+
+        return catalog.main(rest)
     if verb == "check":
         from . import alignment
 

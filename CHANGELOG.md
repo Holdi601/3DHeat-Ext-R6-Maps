@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.4.0
+
+- The game is found without being named: the Ubisoft launcher's install record (the registry, read
+  only), the Steam libraries, then the usual `Games` / `Ubisoft` folders; `--game` and `HEAT3D_R6_GAME`
+  still win. 0.3.0 reported the game as not found unless its folder was chosen.
+- The game's build (the launcher's manifest id) in `status`, so a game update is noticed.
+- Maps go to `<levels>/r6`, the folder the viewer and the replay reader use (0.2.0 and 0.3.0 wrote
+  `<levels>/r6siege`; maps there or untracked in `r6` are listed as built by an older version, never
+  rebuilt without asking).
+- `catalog`: the operators (side, weapons, gadgets), their weapons and their gadgets from the game's
+  own data (`datapc64.forge`), as `<levels>/r6/catalog.json` (`3dheat-catalog`). Working names as the
+  game data holds them; an operator or item without a name yet is listed as `unnamed-<id>`.
+- New-content hooks for the extractor kit: the catalogue as content (`contents`, `extract_content`) and
+  the install's item ids by kind (`catalog_items`: operator, weapon, gadget), so new operators and
+  gadgets after a game update are listed.
+
 ## 0.3.0
 
 - Its own icon: the 3DHeat cube with a text badge for its game (letters in 3DHeat's colours), as the
